@@ -1,0 +1,14 @@
+# The ten executables built by "make nist-tests". They have no extension, so
+# the top-level .gitignore (which covers *.o) does not catch them. Listed one
+# by one on purpose: a blanket /test/test_* would also swallow a new test
+# source if someone ever drops one in without the .cpp suffix.
+/test/test_smoke
+/test/test_data
+/test/test_problem
+/test/test_golden
+/test/test_certified
+/test/test_invalid
+/test/test_jacobian
+/test/test_jacobian_std
+/test/test_stationarity
+/test/test_capi

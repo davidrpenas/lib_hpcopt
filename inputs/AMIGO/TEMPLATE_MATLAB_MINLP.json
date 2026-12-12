@@ -1,0 +1,77 @@
+{
+  "run": {
+    "typebench": "matlabMINLP",
+    "id": 0,
+    "log_scale": 0,
+    "output": 1,
+    "verbose": 1,
+    "local_search": 1,
+    "stopping_criteria": {
+      "maxevaluation": "1e10",
+      "maxtime": 50,
+      "vtr": -40.9575
+    }
+  },
+  "method": {
+    "@name": "saCeSS",
+    "user_options": {
+      "weight": "default",
+      "tolc": "default",
+      "prob_bound": "default",
+      "nstuck_solution": "default"
+    },
+    "global_options": {
+      "dim_ref": "default",
+      "ndiverse": "default",
+      "combination": "default",
+      "n_stuck": "default"
+    },
+    "local_options": {
+      "solver": "misqp",
+      "tol": 2,
+      "evalmax": 1000,
+      "iterprint": 0,
+      "n1": 1,
+      "n2": 2,
+      "balance": 0.1,
+      "bestx": "default"
+    }
+  },
+  "parallelization": {
+    "@name": "cooperative",
+    "reception_threshold": 1,
+    "evals_threshold": 5000,
+    "mult_num_sendSol": 10,
+    "minimum_num_sendSol": 20,
+    "migration_max_time": 10
+  },
+  "problem": {
+    "dim": 4,
+    "ineq": 3,
+    "neq": 0,
+    "int_var": 3,
+    "bin_var": 0,
+    "lb": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ub": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "cl": [
+      "-inf",
+      "-inf",
+      "-inf"
+    ],
+    "cu": [
+      8,
+      10,
+      5
+    ]
+  }
+}

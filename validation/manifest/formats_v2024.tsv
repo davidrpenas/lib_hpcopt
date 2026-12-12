@@ -1,0 +1,252 @@
+# source: <the 2024 tree>/sacess_cell_cycle_petab/src/output/output.c md5 59f26dce3505c222a36d1d96ae9db542
+convergence.csv	initprintfile_	%.20lf,%.20lf,%ld,0,0\n
+convergence.csv	initprintfile_	Time,BestFx,N_evals,N_Call_Local_solver,N_Migration\n
+convergence.csv	printiteration_	%.20lf,%.20lf,%ld,0,0\n
+convergence.csv	printiterationcess_	%.20lf,%.20lf,%ld,%d,%d\n
+convergence.csv	printiterationcess_	%.20lf,%.20lf,%ld,0,0\n
+convergence.m	matlab_plot_file	                new_p(i) = unique(p1(1));\n
+convergence.m	matlab_plot_file	                new_p(i) = unique(p1(ind));\n
+convergence.m	matlab_plot_file	            else\n
+convergence.m	matlab_plot_file	            end\n
+convergence.m	matlab_plot_file	            if (isempty(ind) )\n
+convergence.m	matlab_plot_file	            ind = max(find(x1<xx(i)));\n
+convergence.m	matlab_plot_file	            new_p(i) = unique(p1(ind));\n
+convergence.m	matlab_plot_file	        else\n
+convergence.m	matlab_plot_file	        end\n
+convergence.m	matlab_plot_file	        if (isempty(ind)) \n
+convergence.m	matlab_plot_file	        ind = find(x1==xx(i));\n
+convergence.m	matlab_plot_file	    end\n
+convergence.m	matlab_plot_file	    for i=1:length(xx)\n
+convergence.m	matlab_plot_file	    new_p = ones(length(xx), 1 );\n
+convergence.m	matlab_plot_file	    return\n
+convergence.m	matlab_plot_file	 p%d_%d(length(p%d_%d)) 
+convergence.m	matlab_plot_file	 pp_RUN%d(%d,:) = prev_interpol(x%d_%d,p%d_%d,xx_RUN%d);\n
+convergence.m	matlab_plot_file	 x%d_%d 
+convergence.m	matlab_plot_file	 x%d_%d(length(x%d_%d)) 
+convergence.m	matlab_plot_file	%s\n
+convergence.m	matlab_plot_file	MIN_RUN1 = vector_TIME_RUN%d(index(1));\n
+convergence.m	matlab_plot_file	VTR=%.20lf;\n
+convergence.m	matlab_plot_file	[MIN_R, ii_R] = min (vector_TIME_RUN%d(filter_FX));\n
+convergence.m	matlab_plot_file	[MIN_R, ii_R] = min (vector_TIME_RUN%d);\n
+convergence.m	matlab_plot_file	\n\nend
+convergence.m	matlab_plot_file	\nend
+convergence.m	matlab_plot_file	\t[ linpp_RUN%d, ind_RUN%d ] = min(pp_RUN%d);\n
+convergence.m	matlab_plot_file	\tlinpp_RUN1 = pp_RUN1;\n
+convergence.m	matlab_plot_file	];\n
+convergence.m	matlab_plot_file	else\n
+convergence.m	matlab_plot_file	end;\n
+convergence.m	matlab_plot_file	end\n
+convergence.m	matlab_plot_file	filter_FX = find(vector_EVAL_RUN%d<=VTR);\n
+convergence.m	matlab_plot_file	function [ timeline linebest ] = convergence()\n
+convergence.m	matlab_plot_file	function new_p = prev_interpol(x1,p1,xx);\n
+convergence.m	matlab_plot_file	hleg1 = legend('minimum value in all runs', 'slave runs');\n
+convergence.m	matlab_plot_file	if (isempty(filter_FX))\n
+convergence.m	matlab_plot_file	if (size(pp_RUN1) > 1 )\n
+convergence.m	matlab_plot_file	index = find(vector_TIME_RUN%d == MIN_R);\n
+convergence.m	matlab_plot_file	indice_RUN%d = find(xx2_RUN%d==MIN_RUN%d);\n
+convergence.m	matlab_plot_file	linebest = linpp_RUN1;\n
+convergence.m	matlab_plot_file	linebest1 = p1;\n
+convergence.m	matlab_plot_file	pp_RUN%d = ones(%d,length(xx_RUN%d));\n
+convergence.m	matlab_plot_file	set(gca, 'YScale', 'log','XScale', 'log','FontSize',12,'TickDir','out','Box','On','LineWidth',2.0);\n
+convergence.m	matlab_plot_file	set(gca,'FontSize',12,'TickDir','out','Box','On','LineWidth',2.0);\n
+convergence.m	matlab_plot_file	stairs(timeline,linebest,'-r','LineWidth',2,'Markersize',4); hold on;\n
+convergence.m	matlab_plot_file	stairs(x%d_%d,p%d_%d,'-k','LineWidth',2,'Markersize',4); hold on;\n
+convergence.m	matlab_plot_file	timeline = xx_RUN1;\n
+convergence.m	matlab_plot_file	timeline1 = x1;\n
+convergence.m	matlab_plot_file	title('Convergence curves');\n
+convergence.m	matlab_plot_file	vector_EVAL_RUN1 = [
+convergence.m	matlab_plot_file	vector_TIME_RUN%d = [
+convergence.m	matlab_plot_file	xlabel('Wall-time (s)','FontSize',12);  ylabel('f(x)','FontSize',12);\n
+convergence.m	matlab_plot_file	xx1_RUN%d = [
+convergence.m	matlab_plot_file	xx2_RUN%d = unique(sort(xx1_RUN%d));\n
+convergence.m	matlab_plot_file	xx_RUN%d= xx2_RUN%d(1:indice_RUN%d);\n
+convergence.m(fragment)	matlab_plot_file	 
+convergence.m(fragment)	matlab_plot_file	 %.20lf 
+convergence.m(fragment)	matlab_plot_file	 %d 
+convergence.m(fragment)	matlab_plot_file	 0 
+convergence.m(fragment)	matlab_plot_file	 ];
+convergence.m(fragment)	matlab_plot_file	%d
+convergence.m(fragment)	matlab_plot_file	i%d = [ 
+convergence.m(fragment)	matlab_plot_file	i%d_%d = [ 
+convergence.m(fragment)	matlab_plot_file	ls%d = [ 
+convergence.m(fragment)	matlab_plot_file	ls%d_%d = [ 
+convergence.m(fragment)	matlab_plot_file	mi%d = [ 
+convergence.m(fragment)	matlab_plot_file	mi%d_%d = [ 
+convergence.m(fragment)	matlab_plot_file	p%d = [ 
+convergence.m(fragment)	matlab_plot_file	p%d_%d = [ 
+convergence.m(fragment)	matlab_plot_file	x%d = [ 
+convergence.m(fragment)	matlab_plot_file	x%d_%d = [ 
+gantt.csv	initprintfile_	Time,State\n
+gantt.csv	printgant_	%.20lf,%ld\n
+gantt.m	matlab_plot_file_gant	                        linex = [linex; valueprev];\n
+gantt.m	matlab_plot_file_gant	                        liney = [liney; j];\n
+gantt.m	matlab_plot_file_gant	                    end\n
+gantt.m	matlab_plot_file_gant	                    if i ~= 2\n
+gantt.m	matlab_plot_file_gant	                end\n
+gantt.m	matlab_plot_file_gant	                if mod(i,3) == 1 \n
+gantt.m	matlab_plot_file_gant	           end\n
+gantt.m	matlab_plot_file_gant	           if slots(j,i) > 0\n
+gantt.m	matlab_plot_file_gant	           slots(j,i) = slots(j,i)-slots(j,i-1); \n
+gantt.m	matlab_plot_file_gant	           valueprev = slots(j,i);\n
+gantt.m	matlab_plot_file_gant	        end\n
+gantt.m	matlab_plot_file_gant	        if slots(j,i) > 0 \n
+gantt.m	matlab_plot_file_gant	    end\n
+gantt.m	matlab_plot_file_gant	    for j = 1:1:length(slots(:,1))\n
+gantt.m	matlab_plot_file_gant	    line=[ ];\n
+gantt.m	matlab_plot_file_gant	   set(h(i), 'facecolor', 'cyan', 'EdgeColor', 'cyan');\n
+gantt.m	matlab_plot_file_gant	   set(h(i+1), 'facecolor', 'green', 'EdgeColor', 'green');\n
+gantt.m	matlab_plot_file_gant	   set(h(i+2), 'facecolor', 'red', 'EdgeColor', 'red');\n
+gantt.m	matlab_plot_file_gant	 %lf 
+gantt.m	matlab_plot_file_gant	 0 
+gantt.m	matlab_plot_file_gant	;\n
+gantt.m	matlab_plot_file_gant	\n   %lf 
+gantt.m	matlab_plot_file_gant	];\n
+gantt.m	matlab_plot_file_gant	clear all;\n
+gantt.m	matlab_plot_file_gant	close all;\n\n
+gantt.m	matlab_plot_file_gant	data = [ %lf 
+gantt.m	matlab_plot_file_gant	end\n
+gantt.m	matlab_plot_file_gant	end\n\n
+gantt.m	matlab_plot_file_gant	figure\n
+gantt.m	matlab_plot_file_gant	for i = 2:3:(length(slots(1,:))-2)\n
+gantt.m	matlab_plot_file_gant	for i = length(slots(1,:)):-1:2\n
+gantt.m	matlab_plot_file_gant	h = barh(slots,'stacked');\n
+gantt.m	matlab_plot_file_gant	hold on;\n
+gantt.m	matlab_plot_file_gant	legend(h,'init stage','global search','local search', 'communications');\n
+gantt.m	matlab_plot_file_gant	linex= [];\n
+gantt.m	matlab_plot_file_gant	linex=linex'\n
+gantt.m	matlab_plot_file_gant	liney= [];\n
+gantt.m	matlab_plot_file_gant	liney=liney'\n
+gantt.m	matlab_plot_file_gant	plot(linex,liney,'rs','MarkerSize',10,'MarkerFaceColor','r','MarkerEdgeColor', [0.5 0 0]);\n
+gantt.m	matlab_plot_file_gant	set(gca, 'YDir', 'reverse','FontSize',25);\n
+gantt.m	matlab_plot_file_gant	set(gcf,'PaperPosition',[0 0 80 60]);\n
+gantt.m	matlab_plot_file_gant	set(h(1), 'facecolor', 'blue', 'EdgeColor', 'blue');\n
+gantt.m	matlab_plot_file_gant	slots = data(:,1:end);\n
+gantt.m	matlab_plot_file_gant	title('Visual Logs');\n
+gantt.m	matlab_plot_file_gant	xlabel('Time','FontSize',25);\n
+gantt.m	matlab_plot_file_gant	ylabel('Processes','FontSize',25);\n
+logfile	printadaptation_	\tID[%d] - ADAPTING THREAD -- new balance %lf, new size of refset %d, new ncounter %d - TIME[%lf]\n
+logfile	printadaptationmaster_	\tID[%d] - SEND ADAPTING THREAD %d  -- new balance %lf, new size of refset %d, new ncounter %d [best id %d] [REJECT] - TIME[%lf]\n
+logfile	printadaptationmaster_	\tID[%d] - SEND ADAPTING THREAD %d [MAXEVALS&SEND=0] -- new balance %lf, new size of refset %d, new ncounter %d [best id %d] [ACCEPT] - TIME[%lf]\n
+logfile	printadaptationmaster_	\tID[%d] - SEND ADAPTING THREAD %d [MAXEVALSx2] -- new balance %lf, new size of refset %d, new ncounter %d [best id %d] [ACCEPT] - TIME[%lf]\n
+logfile	printadaptationmaster_	\tID[%d] - SEND ADAPTING THREAD %d [RECV>SEND] -- new balance %lf, new size of refset %d, new ncounter %d [best id %d] [ACCEPT] - TIME[%lf]\n
+logfile	printadaptationscores_	 proc(%d)= %lf 
+logfile	printadaptationscores_	\n
+logfile	printadaptationscores_	\tID[%d] - ADAPTING SCORES:  
+logfile	printadaptationslave_	\tID[%d] - SEND ADAPTING SIGNAL TO MASTER -- recv sol %d send sol %d diff-evals %ld - TIME[%lf]\n
+logfile	printcheckvtr_	\nID[%d] - FJ OVERCOME - value %lf - evals %ld  --- CURRENT TIME %lf s\n
+logfile	printchilds_	\n
+logfile	printchilds_	\tID[%d] - CHILDSET FVAL - Content of the childset: \n
+logfile	printchilds_	\t\t %lf (%d - %lf <> %d - %lf)\n
+logfile	printcomparenewsolutionmasterlog_	\tID[%d] - COMPARATION SOLUTIONS - compared candidate value %lf with best know value %lf ---> improving %lf %% (min %lf%%) -- CURRENT TIME %lf s\n
+logfile	printcomparenewsolutionslavelog_	\tID[%d] - CHECK TO SEND  - compared BKS_S %lf with BKS_M %lf ---> improving %lf %% (threshold %lf) -- CURRENT TIME %lf s\n
+logfile	printcooperative_	\n
+logfile	printcooperative_	\tID[%d] - COOPERATIVE FLAG - Content of the cooperative flag iter %d - CURRENT TIME %lf s: \n
+logfile	printcooperative_	\t\t %d 
+logfile	printdesadaptationmaster_	\tID[%d] - SEND (DES)ADAPTING THREAD %d  -- new balance %lf, new size of refset %d, new ncounter %d [best id %d] - TIME[%lf]\n
+logfile	printdescartsolution_	\tID[%d] - RECEPTION - discart solution  %lf from %d processor in reception subroutine\n
+logfile	printdiscardreceivedslave2_	\tID[%d] - RECEPTION NOT ACCEPTED -   Candidate_from_Master %lf is discard - it does not improve enough (%lf) --- CURRENT TIME %lf sec\n
+logfile	printdiscardreceivedslave3_	\tID[%d] - RECEPTION NOT ACCEPTED -   Candidate_from_Master %lf is discard : this solution is the same than the last sent %lf --- CURRENT TIME %lf sec\n
+logfile	printdiscardreceivedslave_	\tID[%d] - RECEPTION NOT ACCEPTED -   Candidate_from_Master %lf is discard : there is a better solution in REFSET %lf --- CURRENT TIME %lf sec\n
+logfile	printenditeration_	\n+++ID[%d] - END ITERATION\n\n\n
+logfile	printfinalsendslavelog_	\n\tID[%d] - ASYNCH SEND - slave final send ---> %lf -- CURRENT TIME %lf seconds\n
+logfile	printinititeration_	\n+++ID[%d] --- INIT ITERATION %d - CURRENT TIME: %lf s\n
+logfile	printinitlocalsolverinsert_	***]\n
+logfile	printinitlocalsolverinsert_	\tID[%d] - LOCAL SOLVER - Init point X0 %lf is put in INITIAL_POINTS_TABU_LIST : [ 
+logfile	printiterationcesslog_	ID[%d] - Iteration: %d NFunEvals: %ld Bestf: %lf CURRENT TIME: %lf s\n
+logfile	printlocalsolverinsert_	***]\n
+logfile	printlocalsolverinsert_	\tID[%d] - LOCAL SOLVER - Point %lf is NOT put in refset. [NEW %lf compare with OLD %lf]. It is near to the set LOCAL_SOLVER_TABU_LIST : [ 
+logfile	printlocalsolverinsert_	\tID[%d] - LOCAL SOLVER - Point %lf is put in refset. [NEW %lf compare with OLD %lf]. LOCAL_SOLVER_TABU_LIST :  [ 
+logfile	printlsendlog_	\tID[%d] - LOCAL SOLVER - OUTPUT: Local solution function value: [%lf] - %lf seconds spent in local solver - %ld evals \n
+logfile	printlsinitlog_	\tID[%d] - LOCAL SOLVER - Call local solver: Initial point function value: [%lf] \n
+logfile	printmasterocurrencesend_	 --- DIM_REFSET %d   ITERATIONS BEFORE TO ENTER IN LOCAL SOLVER %d   BALANCE %lf\n
+logfile	printmasterocurrencesend_	\nID[%d] - MASTER :  contributions of solutions per procesor \n
+logfile	printmasterocurrencesend_	\n\n
+logfile	printmasterocurrencesend_	\tCONFIGURATION PROCESOR %d
+logfile	printmasterocurrencesend_	\tPROCESOR %d ---> %d submitted solutions\n
+logfile	printputcheckmasterlog_	ID[%d] - MASTER -check if new value %lf is better than %lf \n
+logfile	printputmasterendlog_	ID[%d] - MASTER ACCEPT CANDIDATE FROM %d - fx candidate %lf - %lf seconds spent in the last put --- CURRENT TIME %lf s\n
+logfile	printputmasterlog_	\tID[%d] - MASTER - the new data %lf (from processor %d) is put in the slaves  --- CURRENT TIME %lf \n
+logfile	printreceivedslave_	\tID[%d] - RECEPTION -   Candidate_from_Master %lf is received --- CURRENT TIME %lf sec\n
+logfile	printreceptioncompare_	\tID[%d] - COMPARATION SOLUTIONS IN RECEPTION - compared candidate value %lf with fbest value %lf ---> improving %lf %% (min %lf%%) -- CURRENT TIME %lf s\n
+logfile	printrecvmasterlog_	\tID[%d] - MASTER - New solution received %lf from %d processor compares with current best %lf --- CURRENT TIME %lf s\n
+logfile	printrefset_	\n
+logfile	printrefset_	\tID[%d] - INDEX CHANGE COUNTER - end iteration %d - CURRENT TIME %lf s: \n
+logfile	printrefset_	\tID[%d] - REFSET FVAL - Content of the Refset in the end of iteration %d - CURRENT TIME %lf s: \n
+logfile	printrefset_	\t\t %d 
+logfile	printrefset_	\t\t %lf 
+logfile	printrefsetinner_	\n
+logfile	printrefsetinner_	\tID[%d] - REFSET FVAL (balance %lf)- Content of the Refset: \n
+logfile	printrefsetinner_	\t\t %lf 
+logfile	printreplaceslavelog_	\tID[%d] - RECEPTION - ACCEPTED -  received data is introduced in refset - %lf - in position %d --- CURRENT TIME %lf seconds\n
+logfile	printrestart_	\tID[%d] - RESTART SENT SIGNAL - CURRENT TIME %lf seconds\n
+logfile	printrestartslave_	\tID[%d] - RESTART BEGINS - CURRENT TIME %lf seconds\n
+logfile	printreturnselectsolution_	ID[%d] - RECEPTION - New solution chooses in reception  %lf from %d processor compares with current best %lf --- CURRENT TIME %lf \n
+logfile	printsolution_	%0.15f
+logfile	printsolution_	%0.15f, 
+logfile	printsolution_	SOLUTION[%d] - fx = %0.15f\n
+logfile	printsolution_	XSOLUTION 
+logfile	printsolution_	\n
+logfile	printstuck_	\tID[%d] - RESTART SOLUTION --> %lf - iterations without changes --> %d \n
+percentage.csv	initprintfile_	Time,BestFx,Percentage\n
+percentage.csv	printpercentage_	%.20lf,%lf,%lf\n
+percentage.m	matlab_plot_file_porcentage	 ];
+percentage.m	matlab_plot_file_porcentage	\n %lf  %lf  %lf;
+percentage.m	matlab_plot_file_porcentage	\n\ntime%d = porcent%d(:,1)';\n
+percentage.m	matlab_plot_file_porcentage	bar(vector%d,porc%d); hold on;\n
+percentage.m	matlab_plot_file_porcentage	figure;\n
+percentage.m	matlab_plot_file_porcentage	fx%d = porcent%d(:,2)';\n
+percentage.m	matlab_plot_file_porcentage	hold off; \n\n
+percentage.m	matlab_plot_file_porcentage	porc%d = porcent%d(:,3)';\n
+percentage.m	matlab_plot_file_porcentage	porcent%d = [ %lf %lf %lf ;
+percentage.m	matlab_plot_file_porcentage	size%d=sizeporcent(2);\n
+percentage.m	matlab_plot_file_porcentage	sizeporcent = size(porcent%d(:,2)')';\n
+percentage.m	matlab_plot_file_porcentage	title('Evolution of the improvement in the procesor %d','FontSize',22);\n
+percentage.m	matlab_plot_file_porcentage	vector%d=1:size%d;\n
+percentage.m	matlab_plot_file_porcentage	xlabel('Number of migration','FontSize',22); \n
+percentage.m	matlab_plot_file_porcentage	ylabel('Porcentage of improvement','FontSize',22);\n
+stdout	bechmark_message	    Name                     : %s\n
+stdout	bechmark_message	    Number of parameters     : %d\n
+stdout	bechmark_message	    Value To Reach           : %.10lf\n
+stdout	bechmark_message	    [DEFAULT] Value To Reach : %.10lf\n\n
+stdout	bechmark_message	* TYPE OF BENCKMARK :: %s\n
+stdout	bechmark_message	************ SLAVE INFORMATION ********************\n
+stdout	graphs_message	 CONVERGENCE GRAPH MATLAB : %s/convergence_id*.csv.m\n
+stdout	graphs_message	 CONVERGENCE GRAPHs CSV   : %s/convergence_id*.csv\n
+stdout	graphs_message	 GANTT CHART MATLAB       : %s/gantt.m\n
+stdout	graphs_message	 GANTT CHARTs CSV         : %s*.csv\n
+stdout	graphs_message	 GRAPH PATH               : %s\n
+stdout	graphs_message	 PERCENTAGE GRAPH CSV     : %s.csv\n\n\n
+stdout	graphs_message	 PERCENTAGE GRAPH MATLAB  : %s.m\n
+stdout	graphs_message	\n************ GRAPHS GENERATED ***********************\n\n
+stdout	init_message	    Local Solver   : %s\n\n
+stdout	init_message	    Local Solver   : none\n\n
+stdout	init_message	    Max.Evals      : %.1lf\n
+stdout	init_message	    Max.Time(s)    : %.1lf\n
+stdout	init_message	    Number of MPI proc.                : %d\n
+stdout	init_message	    Number of openMP threads per proc. : %d\n\n
+stdout	init_message	    Topology       : %s\n
+stdout	init_message	    Version solver : %s\n
+stdout	init_message	* SOLVER :: %s\n
+stdout	init_message	* TOTAL PROCESSORS USED :: %d\n
+stdout	init_message	************ GENERAL INFORMATION ********************\n\n
+stdout	init_message	== PARALLEL SACESS OPTIMIZATION LIBRARY =============\n
+stdout	init_message	=====================================================\n\n
+stdout	init_message	\n\n=====================================================\n
+stdout	print_end_file_	\nBEST SOLUTION:\n
+stdout	print_end_file_	\t%.30lf\n
+stdout	print_end_file_	f(x)=%.30lf\n
+stdout	print_verbose_local_success	 Exito.\n
+stdout	print_verbose_local_success	 falla\n
+stdout	printcheckvtr_	[SLAVE ID=%d] fx = %.10lf < VTR =%.10lf -- CURRENT TIME %lf s\n
+stdout	printresults_end	AVERAGE ITERATIONS      : %lf\n
+stdout	printresults_end	EVALUATION FAILED       : %ld\n
+stdout	printresults_end	TOTAL EVALUATIONS       : %ld\n
+stdout	printresults_end	\nTOTAL TIME TO REACH VTR : %lf\n
+stdout	printresults_end	\nTOTAL TIME TO REACH VTR : not reach\n
+stdout	printresults_end	\nf-%d DIM %d fbest: %.20lf < ftarget %.20lf numevals (%ld) -- time VTR -> %lf -- iter %lf\n
+stdout	printresults_end	\nf-%d DIM %d fbest: %.20lf < ftarget %.20lf numevals (%ld) -- time VTR -> not reach -- iter %lf\n
+stdout	printstatemaster_	[MASTER] Best Known Solution fx = %.10lf -- CURRENT TIME %lf\n
+stdout	printtranslationmassage	* TRANSLATION ENABLED: logarithmic space is enabled and there are negative values in the bounds\n
+stdout	updateresultsandprint_	vectorbest[%d]- %.20lf\n
+stdout	verboseiteration_	%d-iteracion %d best-coste %.10lf evals %.1ld -- TIME %.10lf s -- ftarget %.20lf\n\n
+stdout	verboseiterationfortran_	%d-iteracion %d best-coste %.20lf evals %ld -- TIME %lf s -- ftarget %.20lf\n\n

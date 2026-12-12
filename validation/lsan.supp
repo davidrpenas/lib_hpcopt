@@ -1,0 +1,22 @@
+leak:libpython3.9
+leak:_PyObject
+leak:PyImport
+
+# --- added by task 6.7 (the two-node MPI campaign) ------------------------
+# Open MPI's own one-shot allocations. On the post-fix campaign (job 9764206)
+# they were 11 579 B of the 21 049 B a rank leaked -- 55 %, more than this
+# library and every other third-party library put together -- so an unfiltered
+# total says more about Open MPI 4.1.1 than about lib_hpcopt. They are made
+# once, while the communicator and the PMIx key cache are built, and they do
+# NOT grow with the number of solves: 7 objects and 13 objects on a run of 60
+# solves. That property was checked in the archived reports before these lines
+# were written, not assumed -- it is the whole difference between filtering
+# noise and hiding a leak.
+# The numbers quoted in internal note 2026-09-14-phase6-memory were measured
+# WITHOUT these lines, so the split can be re-derived by running the MPI
+# AddressSanitizer job (validation/job_asan_mpi.sh) with and without them.
+leak:libmpi
+leak:libopen-pal
+leak:libopen-rte
+leak:ompi_op_base_op_select
+leak:opal_pmix_base

@@ -1,0 +1,14 @@
+# name v1 ... vk  (lib_hpcopt, common_functions.f90, printed by
+# validation/elshade/print_fortran_values.f90)
+sizes_np8 5 2 12
+sizes_np40 5 4 56
+sizes_np2088 5 209 2924
+lpsr_frac000 2088
+lpsr_frac025 1567
+lpsr_frac050 1046
+lpsr_frac100 4
+roulette_10_to_5  5.00000000000000000E-01
+roulette_10_to_10  1.00000000000000006E-01
+roulette_100_to_1  9.00000000000000022E-01
+roulette_10_to_0  9.00000000000000022E-01
+roulette_norm_09_09  5.00000000000000000E-01  5.00000000000000000E-01

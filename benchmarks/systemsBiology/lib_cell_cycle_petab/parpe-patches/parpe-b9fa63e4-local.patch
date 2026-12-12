@@ -1,0 +1,740 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 5211a689..17088a8e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -16,7 +16,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
+ include(BuildType) # Ensure CMAKE_BUILD_TYPE is always set
+ include(CTest)
+ 
+-set(CMAKE_DEBUG_POSTFIX "-dbg")
++#set(CMAKE_DEBUG_POSTFIX "-dbg")
+ # -D_GNU_SOURCE for pthread recursive mutex
+ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} \
+     -std=c99 -Wall -Wno-unused-function -D_GNU_SOURCE")
+@@ -44,15 +44,15 @@ split_version(${PARPE_VERSION} libname major minor patch)
+ 
+ 
+ # <Build options>
+-set(BUILD_EXAMPLES TRUE CACHE BOOL "Build examples?")
++set(BUILD_EXAMPLES FALSE CACHE BOOL "Build examples?")
+ set(BUILD_DOCS FALSE CACHE BOOL "Generate documentation?")
+ set(BUILD_PYTHON_MODULE FALSE CACHE BOOL "Build Python module?")
+ set(BLAS "CBLAS" CACHE STRING "BLAS library to use")
+ set_property(CACHE BLAS PROPERTY STRINGS "CBLAS" "MKL")
+-set(PARPE_ENABLE_MPI TRUE CACHE BOOL "Use MPI?")
++set(PARPE_ENABLE_MPI FALSE CACHE BOOL "Use MPI?")
+ set(PARPE_ENABLE_FIDES FALSE CACHE BOOL "Enable fides optimizer?")
+ set(PARPE_ENABLE_IPOPT TRUE CACHE BOOL "Enable ipopt optimizer?")
+-set(PARPE_ENABLE_CERES TRUE CACHE BOOL "Enable ceres optimizer?")
++set(PARPE_ENABLE_CERES FALSE CACHE BOOL "Enable ceres optimizer?")
+ set(PARPE_ENABLE_DLIB FALSE CACHE BOOL "Enable dlib optimizers?")
+ set(PARPE_ENABLE_TOMS611 FALSE CACHE BOOL "Enable toms611 optimizer?")
+ set(PARPE_ENABLE_FSQP FALSE CACHE BOOL "Enable FSQP optimizer?")
+@@ -69,14 +69,14 @@ endif(${PARPE_BUILD_OPTIMIZED})
+ find_package(OpenMP)
+ 
+ # Enable MPI?
+-if(${PARPE_ENABLE_MPI})
+-    find_package(MPI REQUIRED)
+-endif(${PARPE_ENABLE_MPI})
++#if(${PARPE_ENABLE_MPI})
++#    find_package(MPI REQUIRED)
++#endif(${PARPE_ENABLE_MPI})
+ # </Build options>
+ 
+-if(${PARPE_ENABLE_FIDES})
+-    find_package(Fides REQUIRED)
+-endif(${PARPE_ENABLE_FIDES})
++#if(${PARPE_ENABLE_FIDES})
++#    find_package(Fides REQUIRED)
++#endif(${PARPE_ENABLE_FIDES})
+ 
+ find_package(PkgConfig)
+ pkg_search_module(IPOPT REQUIRED IMPORTED_TARGET GLOBAL ipopt>=3.11.0 )
+@@ -87,8 +87,8 @@ if(${PARPE_ENABLE_DLIB})
+ endif(${PARPE_ENABLE_DLIB})
+ 
+ # PThreads
+-set(THREADS_PREFER_PTHREAD_FLAG ON)
+-find_package(Threads REQUIRED)
++#set(THREADS_PREFER_PTHREAD_FLAG ON)
++#find_package(Threads REQUIRED)
+ 
+ 
+ # HDF5
+@@ -103,87 +103,6 @@ set(GSL_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/ThirdParty/gsl")
+ #  message
+ add_definitions(-Dgsl_CONFIG_CONTRACT_VIOLATION_THROWS)
+ 
+-# Build tests?
+-if(${BUILD_TESTING})
+-    enable_testing()
+-
+-    # --allow-run-as-root is required for running on shippable systems
+-    set(TESTS_MPIEXEC_COMMAND
+-        mpiexec --allow-run-as-root --oversubscribe -n 4 CACHE STRING "")
+-
+-    # <Coverage>
+-    # Create test coverage reports?
+-    set(GCOV_REPORT FALSE CACHE BOOL "Create GCOV report?")
+-    set(GCOVR_REPORT FALSE CACHE BOOL "Create GCOVR report?")
+-    set(COVERAGE_DEPENDENCIES
+-        unittests_common unittests_amici unittests_loadbalancer
+-        unittests_optimization)
+-
+-    if(${GCOV_REPORT})
+-        if(${CMAKE_COMPILER_IS_GNUCXX})
+-            # NOTE: LCOV uses absolute paths for exclusion
+-            #  arguments must be enclosed in single quotes
+-            set(COVERAGE_EXCLUDES
+-                '/usr/*' '${CMAKE_CURRENT_LIST_DIR}/ThirdParty/*'
+-                '${CMAKE_CURRENT_LIST_DIR}/deps/*'
+-                '${CMAKE_CURRENT_LIST_DIR}/examples/*')
+-            set(GCOV_LIBRARY gcov)
+-            include(CodeCoverage)
+-            APPEND_COVERAGE_COMPILER_FLAGS()
+-            setup_target_for_coverage(
+-                NAME ${PROJECT_NAME}_coverage
+-                EXECUTABLE ctest
+-                DEPENDENCIES ${COVERAGE_DEPENDENCIES})
+-        else()
+-            message(WARNING "Not creating coverage report, because compiler "
+-                "is not GCC but ${CMAKE_CXX_COMPILER_ID}.")
+-        endif()
+-    endif()
+-
+-    if(${GCOVR_REPORT})
+-        if(${CMAKE_COMPILER_IS_GNUCXX})
+-            # NOTE: GCOVR uses regexs on relative paths from
+-            #  ${PROJECT_BINARY_DIR} for exclusion
+-            set(COVERAGE_EXCLUDES "^ThirdParty/" "^deps/" "^examples/")
+-            set(GCOV_LIBRARY gcov)
+-            include(CodeCoverage)
+-            APPEND_COVERAGE_COMPILER_FLAGS()
+-            setup_target_for_coverage_cobertura(
+-                NAME ${PROJECT_NAME}_coverage_cobertura
+-                EXECUTABLE ctest
+-                DEPENDENCIES ${COVERAGE_DEPENDENCIES})
+-        else()
+-            message(WARNING "Not creating coverage report, because compiler "
+-                "is not GCC but ${CMAKE_CXX_COMPILER_ID}.")
+-        endif()
+-    endif()
+-    # </Coverage>
+-endif(${BUILD_TESTING})
+-
+-
+-# <Documentation (doxygen)>
+-if(BUILD_DOCS)
+-    find_package(Doxygen)
+-    if(NOT DOXYGEN_FOUND)
+-        message(FATAL_ERROR "Doxygen is needed to build the documentation.")
+-    endif()
+-
+-    set(doxyfile_in ${CMAKE_CURRENT_LIST_DIR}/doc/Doxyfile.in)
+-    set(doxyfile ${CMAKE_CURRENT_LIST_DIR}/doc/Doxyfile)
+-    configure_file(${doxyfile_in} ${doxyfile} @ONLY)
+-
+-    add_custom_target(doc
+-        COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}
+-        COMMAND cd "${CMAKE_CURRENT_LIST_DIR}/doc/doxy/latex/"
+-            && pdflatex refman.tex
+-        WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+-        COMMENT "Generating API documentation with Doxygen"
+-        VERBATIM)
+-endif()
+-# </Documentation (doxygen)>
+-
+-include(clang-tools)
+-
+ # calc lines of code
+ add_custom_target(cloc
+     COMMAND cloc misc src include examples --fullpath
+@@ -192,17 +111,9 @@ add_custom_target(cloc
+     COMMENT "Counting lines of code"
+     VERBATIM)
+ 
+-add_subdirectory(templates)
+ 
+ add_subdirectory(src)
+ 
+-if(${BUILD_TESTING})
+-    add_subdirectory(tests)
+-endif()
+-
+-if(${BUILD_EXAMPLES})
+-    add_subdirectory(examples)
+-endif()
+ 
+ if(BUILD_PYTHON_MODULE AND CMAKE_BUILD_TYPE MATCHES Debug)
+     # Only build swig/python module when we are in debug mode
+diff --git a/README.md b/README.md
+index df616a4a..0b00378d 100644
+--- a/README.md
++++ b/README.md
+@@ -15,6 +15,14 @@ The *parPE* library provides functionality for solving large-scale parameter
+ optimization problems requiring up to thousands of simulations per objective
+ function evaluation on high performance computing (HPC) systems.
+ 
++
++cd $PARPE/..
++git clone --recursive https://github.com/ICB-DCM/parPE.git parPE_new
++cd parPE_new
++git checkout b9fa63e4
++git submodule update --init --recursive
++
++
+ parPE offers easy integration with
+ [AMICI](https://github.com/AMICI-dev/AMICI)-generated ordinary differential
+ equation (ODE) models.
+diff --git a/ThirdParty/ffsqp/CMakeLists.txt b/ThirdParty/ffsqp/CMakeLists.txt
+old mode 100644
+new mode 100755
+diff --git a/ThirdParty/gsl/gsl/gsl-lite.hpp b/ThirdParty/gsl/gsl/gsl-lite.hpp
+old mode 100644
+new mode 100755
+diff --git a/ThirdParty/installIpopt.sh b/ThirdParty/installIpopt.sh
+index c7369cbe..7bfbd1bd 100755
+--- a/ThirdParty/installIpopt.sh
++++ b/ThirdParty/installIpopt.sh
+@@ -14,7 +14,6 @@ ipopt_dir="${script_dir}/Ipopt-releases-3.13.3"
+ ipopt_install_dir="${ipopt_dir}/install"
+ hsl_install_dir="${ipopt_dir}/ThirdParty-HSL/install"
+ 
+-if [[ ! -d "${ipopt_dir}" ]]; then
+   if [[ ! -f "${ipopt_archive}" ]]; then
+     echo "Downloading IpOpt source archive ..."
+     wget -O "${ipopt_archive}" "${ipopt_url}"
+@@ -26,10 +25,10 @@ if [[ ! -d "${ipopt_dir}" ]]; then
+ 
+   # Handle HSL solvers
+   cd "${ipopt_dir}"
+-  if [[ ! -d "ThirdParty-HSL" ]]; then
+-    echo "Cloning ThirdParty-HSL ..."
+-    git clone https://github.com/coin-or-tools/ThirdParty-HSL.git
+-  fi
++#  if [[ ! -d "ThirdParty-HSL" ]]; then
++#    echo "Cloning ThirdParty-HSL ..."
++#    git clone https://github.com/coin-or-tools/ThirdParty-HSL.git
++#  fi
+ 
+   cd ThirdParty-HSL
+ 
+@@ -83,9 +82,7 @@ if [[ ! -d "${ipopt_dir}" ]]; then
+     --with-pic \
+     --with-hsl \
+     --disable-linear-solver-loader \
+-    --with-lapack "${lapack_lflags}"
++    --with-lapack "${lapack_lflags}" \
++    --disable-java
+   make $make_opts
+   make $make_opts install
+-else
+-  echo "Skipping building Ipopt. Directory already exists."
+-fi
+diff --git a/ThirdParty/toms611/CMakeLists.txt b/ThirdParty/toms611/CMakeLists.txt
+deleted file mode 100644
+index df30bfeb..00000000
+--- a/ThirdParty/toms611/CMakeLists.txt
++++ /dev/null
+@@ -1,9 +0,0 @@
+-project(toms611)
+-
+-add_library(${PROJECT_NAME} toms611.cpp)
+-
+-target_link_libraries(${PROJECT_NAME}
+-    ${CMAKE_CURRENT_LIST_DIR}/../libf2c/libf2c.a
+-)
+-
+-install(TARGETS ${PROJECT_NAME} EXPORT ParPETargets ARCHIVE DESTINATION lib)
+diff --git a/buildAll.sh b/buildAll.sh
+index 377770a8..931a1f91 100755
+--- a/buildAll.sh
++++ b/buildAll.sh
+@@ -10,12 +10,12 @@ make_opts=${MAKEOPTS--j12}
+ # Build amici
+ amici_dir="${parpe_root}/deps/AMICI/"
+ cd "${amici_dir}"
+-#scripts/buildAll.sh
++scripts/buildAll.sh
+ 
+ # build ceres
+-"${parpe_root}/ThirdParty/installCeres.sh"
++#"${parpe_root}/ThirdParty/installCeres.sh"
+ # build ipopt
+-"${parpe_root}/ThirdParty/installIpopt.sh"
++#"${parpe_root}/ThirdParty/installIpopt.sh"
+ 
+ # build parpe
+ ipopt_root=${parpe_root}/ThirdParty/Ipopt-releases-3.13.3/
+@@ -27,4 +27,4 @@ cmake "${parpe_root}"
+ make ${make_opts}
+ 
+ # run tests
+-make test
++#make test
+diff --git a/deps/AMICI/CMakeLists.txt b/deps/AMICI/CMakeLists.txt
+index 21505464..6e8c3e74 100644
+--- a/deps/AMICI/CMakeLists.txt
++++ b/deps/AMICI/CMakeLists.txt
+@@ -243,7 +243,7 @@ if($ENV{ENABLE_GCOV_COVERAGE})
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -O0 --coverage")
+ endif()
+ 
+-include(clang-tools)
++#include(clang-tools)
+ 
+ set(AUTHORS "Fabian Froehlich, Jan Hasenauer, Daniel Weindl and Paul Stapor")
+ set(AUTHOR_EMAIL "Fabian_Froehlich@hms.harvard.edu")
+@@ -281,24 +281,24 @@ endif()
+ 
+ 
+ # build interfaces for other languages
+-option(ENABLE_SWIG "Build AMICI swig library?" ON)
+-if(ENABLE_SWIG)
+-    add_subdirectory(swig)
+-endif()
+-
+-option(ENABLE_PYTHON "Create Python module?" ON)
+-if(ENABLE_PYTHON)
+-    add_subdirectory(python)
+-endif()
++#option(ENABLE_SWIG "Build AMICI swig library?" ON)
++#if(ENABLE_SWIG)
++#    add_subdirectory(swig)
++#endif()
+ 
+-option(BUILD_TESTS "Build integration tests?" ON)
+-if(BUILD_TESTS)
+-    if(ENABLE_HDF5)
+-        enable_testing()
++#option(ENABLE_PYTHON "Create Python module?" ON)
++#if(ENABLE_PYTHON)
++#    add_subdirectory(python)
++#endif()
+ 
+-        add_subdirectory(tests/cpp)
+-    else()
+-        message(WARNING "Cannot build tests with ENABLE_HDF5=OFF.")
+-    endif()
++#option(BUILD_TESTS "Build integration tests?" ON)
++#if(BUILD_TESTS)
++#    if(ENABLE_HDF5)
++#        enable_testing()
++#
++#        add_subdirectory(tests/cpp)
++#    else()
++#        message(WARNING "Cannot build tests with ENABLE_HDF5=OFF.")
++#    endif()
+ 
+-endif()
++#endif()
+diff --git a/deps/AMICI/python/sdist/amici/include b/deps/AMICI/python/sdist/amici/include
+deleted file mode 120000
+index b85a4098..00000000
+--- a/deps/AMICI/python/sdist/amici/include
++++ /dev/null
+@@ -1 +0,0 @@
+-../../../include/
+\ No newline at end of file
+diff --git a/deps/AMICI/scripts/buildAmici.sh b/deps/AMICI/scripts/buildAmici.sh
+index e49472c2..c2e267c2 100755
+--- a/deps/AMICI/scripts/buildAmici.sh
++++ b/deps/AMICI/scripts/buildAmici.sh
+@@ -30,11 +30,11 @@ ${cmake} \
+ if [ "${CI_SONARCLOUD:-}" = "TRUE" ]; then
+   build-wrapper-linux-x86-64 \
+     --out-dir "${amici_path}/bw-output" \
+-    cmake --build . --parallel
++#    cmake --build . --parallel
+ elif [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+   cmake --build .
+-  ${make} python-sdist
++#  ${make} python-sdist
+ else
+   cmake --build . --parallel
+-  ${make} python-sdist
++#  ${make} python-sdist
+ fi
+diff --git a/deps/AMICI/src/edata.cpp b/deps/AMICI/src/edata.cpp
+index cc37a364..fb53ad0e 100644
+--- a/deps/AMICI/src/edata.cpp
++++ b/deps/AMICI/src/edata.cpp
+@@ -312,8 +312,8 @@ void checkSigmaPositivity(std::vector<realtype> const& sigmaVector, const char *
+ }
+ 
+ void checkSigmaPositivity(const realtype sigma, const char *sigmaName) {
+-    if (sigma <= 0.0)
+-        throw AmiException("Encountered sigma <= 0 in %s! value: %f", sigmaName, sigma);
++    if (sigma <= 0.0) 
++       throw AmiException("Encountered sigma <= 0 in %s! value: %f", sigmaName, sigma);
+ }
+ 
+ int ExpData::nytrue() const
+diff --git a/include/parpeamici/amiciSimulationRunner.h b/include/parpeamici/amiciSimulationRunner.h
+index 771dab67..b7abc7d3 100644
+--- a/include/parpeamici/amiciSimulationRunner.h
++++ b/include/parpeamici/amiciSimulationRunner.h
+@@ -28,7 +28,6 @@ class JobData;
+ #ifdef PARPE_ENABLE_MPI
+ class LoadBalancerMaster;
+ #else
+-// Workaround to allow building without MPI. Should be cleaned up.
+ using LoadBalancerMaster = int;
+ #endif
+ 
+diff --git a/include/parpeamici/multiConditionProblem.h b/include/parpeamici/multiConditionProblem.h
+index 101437bf..c855bc04 100644
+--- a/include/parpeamici/multiConditionProblem.h
++++ b/include/parpeamici/multiConditionProblem.h
+@@ -22,7 +22,7 @@
+ 
+ namespace parpe {
+ 
+-class LoadBalancerMaster;
++//class LoadBalancerMaster;
+ class OptimizationResultWriter;
+ class MultiConditionDataProviderHDF5;
+ class MultiConditionDataProvider;
+diff --git a/include/parpeloadbalancer/loadBalancerMaster.h b/include/parpeloadbalancer/loadBalancerMaster.h
+index 3e5ce9f3..ca2218ce 100644
+--- a/include/parpeloadbalancer/loadBalancerMaster.h
++++ b/include/parpeloadbalancer/loadBalancerMaster.h
+@@ -222,6 +222,7 @@ class LoadBalancerMaster {
+     /** Value to indicate that there is currently no known free worker. */
+     constexpr static int NO_FREE_WORKER = -1;
+ };
++#else 
+ 
+ #endif
+ 
+diff --git a/include/parpeoptimization/multiStartOptimization.h b/include/parpeoptimization/multiStartOptimization.h
+index eba5d81d..dcbf8b40 100644
+--- a/include/parpeoptimization/multiStartOptimization.h
++++ b/include/parpeoptimization/multiStartOptimization.h
+@@ -40,7 +40,7 @@ class MultiStartOptimization {
+     /**
+      * @brief Start multi-start optimization
+      */
+-    void run();
++    std::tuple<int, double, std::vector<double>> run();
+ 
+     /**
+      * @brief Run all optimizations in parallel, each in a dedicated thread
+@@ -50,7 +50,7 @@ class MultiStartOptimization {
+     /**
+      * @brief Run optimizations sequentially
+      */
+-    void runSingleThreaded();
++    std::tuple<int, double, std::vector<double>> runSingleThreaded();
+ 
+     /**
+      * @brief Set parallel or sequential mode
+@@ -61,7 +61,7 @@ class MultiStartOptimization {
+     /**
+      * @brief Optimize local problem for the given start index
+      */
+-    int runStart(int start_idx) const;
++    std::tuple<int, double, std::vector<double>> runStart(int start_idx) const;
+ 
+ 
+     /** Optimization problem to be solved */
+diff --git a/include/parpeoptimization/optimizationProblem.h b/include/parpeoptimization/optimizationProblem.h
+index 68524c87..a413d311 100644
+--- a/include/parpeoptimization/optimizationProblem.h
++++ b/include/parpeoptimization/optimizationProblem.h
+@@ -214,7 +214,7 @@ private:
+  * @return int indicating status. 0: success, != 0: failure
+  */
+ 
+-int getLocalOptimum(OptimizationProblem *problem);
++std::tuple<int, double, std::vector<double>> getLocalOptimum(OptimizationProblem *problem);
+ 
+ 
+ void optimizationProblemGradientCheckMultiEps(OptimizationProblem *problem,
+diff --git a/src/parpeamici/multiConditionProblem.cpp b/src/parpeamici/multiConditionProblem.cpp
+index 40303c9f..bb0e3f51 100644
+--- a/src/parpeamici/multiConditionProblem.cpp
++++ b/src/parpeamici/multiConditionProblem.cpp
+@@ -208,7 +208,7 @@ void printSimulationResult(Logger *logger, int jobId,
+     if(!rdata) {
+         // This should not happen, but apparently we can't rely on AMICI always
+         // returning some result object
+-        logger->logmessage(loglevel::error,
++        logger->logmessage(loglevel::debug,
+                            "AMICI simulation failed unexpectedly.");
+         return;
+     }
+@@ -358,21 +358,12 @@ AmiciSimulationRunner::AmiciResultPackageSimple runAndLogSimulation(
+     amiciApp.error = [logger](
+             std::string const& identifier,
+             std::string const& message){
+-        if(!identifier.empty()) {
+-            logger->logmessage(loglevel::error, "[" + identifier + "] " + message);
+-        } else {
+-            logger->logmessage(loglevel::error, message);
+-        }
++
+     };
+     amiciApp.warning = [logger](
+             std::string const& identifier,
+             std::string const& message){
+-        if(!identifier.empty()) {
+-            logger->logmessage(loglevel::warning,
+-                               "[" + identifier + "] " + message);
+-        } else {
+-            logger->logmessage(loglevel::warning, message);
+-        }
++
+     };
+     model.app = &amiciApp; // TODO: may dangle need to unset on exit
+ 
+@@ -443,31 +434,18 @@ AmiciSimulationRunner::AmiciResultPackageSimple runAndLogSimulation(
+                             * solver->getRelativeToleranceB());
+             }
+ 
+-            logger->logmessage(
+-                        loglevel::warning,
+-                        "Error during simulation (try %d/%d), "
+-                        "retrying with relaxed error tolerances (*= %g): "
+-                        "abs: %g rel: %g quadAbs: %g quadRel: %g "
+-                        "abs_asa: %g, rel_asa: %g",
+-                        trial - 1, maxNumTrials, errorRelaxation,
+-                        solver->getAbsoluteTolerance(),
+-                        solver->getRelativeTolerance(),
+-                        solver->getAbsoluteToleranceQuadratures(),
+-                        solver->getRelativeToleranceQuadratures(),
+-                        solver->getAbsoluteToleranceB(),
+-                        solver->getRelativeToleranceB());
++
+         }
+ 
+         try {
+             rdata = amiciApp.runAmiciSimulation(*solver, edata.get(), model);
+         } catch (std::exception const& e) {
+-            std::cerr<<e.what()<<std::endl;
+             std::string status = "-";
+             if(rdata) {
+                 status = std::to_string(rdata->status);
+             }
+             logger->logmessage(
+-                        loglevel::warning, "Error during simulation: %s (%s)",
++                        loglevel::debug, "Error during simulation: %s (%s)",
+                 e.what(), status.c_str());
+         }
+ 
+diff --git a/src/parpeamici/optimizationApplication.cpp b/src/parpeamici/optimizationApplication.cpp
+index 100d0fa0..c7f85a69 100644
+--- a/src/parpeamici/optimizationApplication.cpp
++++ b/src/parpeamici/optimizationApplication.cpp
+@@ -293,10 +293,9 @@ void OptimizationApplication::finalizeTiming(double wallTimeSeconds, double cpuT
+                    wallTimeSeconds, totalCpuTimeInSeconds);
+         saveTotalCpuTime(h5File, totalCpuTimeInSeconds);
+     }
+-#else
+-    logmessage(LOGLVL_INFO, "Total walltime: %fs, CPU time: %fs",
+-               wallTimeSeconds, cpuTimeSeconds);
+-    saveTotalCpuTime(file_id, cpuTimeSeconds);
++//    logmessage(LOGLVL_INFO, "Total walltime: %fs, CPU time: %fs",
++//               wallTimeSeconds, cpuTimeSeconds);
++//    saveTotalCpuTime(file_id, cpuTimeSeconds);
+ #endif
+ }
+ 
+diff --git a/src/parpecommon/logging.cpp b/src/parpecommon/logging.cpp
+index 47177351..515000bc 100644
+--- a/src/parpecommon/logging.cpp
++++ b/src/parpecommon/logging.cpp
+@@ -20,7 +20,7 @@
+ namespace parpe {
+ 
+ const char *loglevelShortStr[] = {"", "CRI", "ERR", "WRN", "INF", "DBG"};
+-loglevel minimumLogLevel = loglevel::debug;
++loglevel minimumLogLevel = loglevel::warning;
+ static void printlogmessage(loglevel lvl, const char *message);
+ 
+ std::string printfToString(const char *fmt, va_list ap) {
+diff --git a/src/parpeoptimization/localOptimizationIpopt.cpp b/src/parpeoptimization/localOptimizationIpopt.cpp
+index 8f2e6506..9f392e74 100644
+--- a/src/parpeoptimization/localOptimizationIpopt.cpp
++++ b/src/parpeoptimization/localOptimizationIpopt.cpp
+@@ -353,13 +353,13 @@ void setIpOptOption(const std::pair<const std::string, const std::string> &pair,
+     else if(std::find(dblOpts.begin(), dblOpts.end(), key) != dblOpts.end())
+         success = options->SetNumericValue(key, std::stod(val));
+     else {
+-        logmessage(loglevel::warning, "Ignoring unknown optimization option %s.", key.c_str());
++        //logmessage(loglevel::warning, "Ignoring unknown optimization option %s.", key.c_str());
+         return;
+     }
+ 
+     RELEASE_ASSERT(success, "Problem setting IpOpt option");
+ 
+-    logmessage(loglevel::debug, "Set optimization option %s to %s.", key.c_str(), val.c_str());
++    //logmessage(loglevel::debug, "Set optimization option %s to %s.", key.c_str(), val.c_str());
+ }
+ 
+ void setIpOptOptions(SmartPtr<OptionsList> optionsIpOpt,
+diff --git a/src/parpeoptimization/multiStartOptimization.cpp b/src/parpeoptimization/multiStartOptimization.cpp
+index 8580d449..12b17dae 100644
+--- a/src/parpeoptimization/multiStartOptimization.cpp
++++ b/src/parpeoptimization/multiStartOptimization.cpp
+@@ -24,17 +24,18 @@ MultiStartOptimization::MultiStartOptimization(
+ 
+ }
+ 
+-void MultiStartOptimization::run() {
+-    if (runParallel)
+-        runMultiThreaded();
+-    else
+-        runSingleThreaded();
++std::tuple<int, double, std::vector<double>> MultiStartOptimization::run() {
++//    if (runParallel)
++//        runMultiThreaded();
++//    else
++        return runSingleThreaded();
+ }
+ 
+ void MultiStartOptimization::runMultiThreaded() const
+ {
+     // Determine thread pool size
+     // (note that hardware_concurrency() may return 0)
++    /*
+     auto num_threads = std::max(std::thread::hardware_concurrency(), 1U);
+     if(auto env = std::getenv("PARPE_NUM_PARALLEL_STARTS")) {
+         num_threads = std::stoi(env);
+@@ -115,38 +116,16 @@ void MultiStartOptimization::runMultiThreaded() const
+     pool.join();
+ 
+     logmessage(loglevel::debug, "Multi-start optimization finished.");
++    */
+ }
+ 
+-void MultiStartOptimization::runSingleThreaded()
++std::tuple<int, double, std::vector<double>> MultiStartOptimization::runSingleThreaded()
+ {
+-    logmessage(loglevel::debug,
+-               "Starting runParallelMultiStartOptimization with %d starts sequentially",
+-               numberOfStarts);
+-
+-    int ms = 0;
+-    int numSucceeded = 0;
+-
+-    while(true) {
+-        if(restartOnFailure && numSucceeded == numberOfStarts)
+-            break;
+-
+-        if(ms == numberOfStarts)
+-            break;
+-
+-        auto result = runStart(ms);
++    //logmessage(loglevel::debug,
++     //          "Starting runParallelMultiStartOptimization with %d starts sequentially",
++      //         numberOfStarts);
+ 
+-        if(result) {
+-            logmessage(loglevel::debug,
+-                       "Start #%d finished successfully", ms);
+-            ++numSucceeded;
+-        } else {
+-            logmessage(loglevel::debug, "Start ms #%d finished "
+-                                        "unsuccessfully.",ms);
+-        }
+-        ++ms;
+-    }
+-
+-    logmessage(loglevel::debug, "runParallelMultiStartOptimization finished");
++    return runStart(1);
+ }
+ 
+ void MultiStartOptimization::setRunParallel(bool runParallel)
+@@ -154,10 +133,10 @@ void MultiStartOptimization::setRunParallel(bool runParallel)
+     this->runParallel = runParallel;
+ }
+ 
+-int MultiStartOptimization::runStart(int start_idx) const
++std::tuple<int, double, std::vector<double>> MultiStartOptimization::runStart(int start_idx) const
+ {
+-    logmessage(loglevel::debug,
+-               "Starting local optimization #%d", start_idx);
++    //logmessage(loglevel::debug,
++      //         "Starting local optimization #%d", start_idx);
+ 
+     auto problem = msProblem.getLocalProblem(first_start_idx + start_idx);
+     return getLocalOptimum(problem.get());
+diff --git a/src/parpeoptimization/optimizationOptions.cpp b/src/parpeoptimization/optimizationOptions.cpp
+index 70689ed6..884d6889 100644
+--- a/src/parpeoptimization/optimizationOptions.cpp
++++ b/src/parpeoptimization/optimizationOptions.cpp
+@@ -178,7 +178,7 @@ std::vector<double> OptimizationOptions::getStartingPoint(H5::H5File const& file
+     [[maybe_unused]] auto lock = hdf5MutexGetLock();
+ 
+     if (!file.nameExists(path)) {
+-        logmessage(loglevel::debug, "No initial parameters found in %s", path);
++        //logmessage(loglevel::debug, "No initial parameters found in %s", path);
+         return startingPoint;
+     }
+ 
+@@ -192,14 +192,14 @@ std::vector<double> OptimizationOptions::getStartingPoint(H5::H5File const& file
+         hsize_t dims[ndims];
+         dataspace.getSimpleExtentDims(dims);
+         if (dims[1] < static_cast<hsize_t>(index)) {
+-            logmessage(loglevel::debug,
+-                       "Requested starting point index %d out of bounds (%d)",
+-                       index, static_cast<int>(dims[1]));
++         //   logmessage(loglevel::debug,
++        //               "Requested starting point index %d out of bounds (%d)",
++        //               index, static_cast<int>(dims[1]));
+             return startingPoint;
+         }
+ 
+-        logmessage(loglevel::info, "Reading random initial theta %d from %s",
+-                   index, path);
++        //logmessage(loglevel::info, "Reading random initial theta %d from %s",
++        //           index, path);
+ 
+         startingPoint.resize(dims[0]);
+         hdf5Read2DDoubleHyperslab(file, path, dims[0], 1, 0, index,
+@@ -208,9 +208,9 @@ std::vector<double> OptimizationOptions::getStartingPoint(H5::H5File const& file
+ 
+     }  catch (H5::Exception const&) {
+         if (H5Eget_num(H5E_DEFAULT)) {
+-            logmessage(loglevel::error,
+-                       "Problem in OptimizationOptions::getStartingPoint");
+-            H5Ewalk2(H5E_DEFAULT, H5E_WALK_DOWNWARD, hdf5ErrorStackWalker_cb, nullptr);
++            //logmessage(loglevel::error,
++            //           "Problem in OptimizationOptions::getStartingPoint");
++            //H5Ewalk2(H5E_DEFAULT, H5E_WALK_DOWNWARD, hdf5ErrorStackWalker_cb, nullptr);
+         }
+     }
+     H5_RESTORE_ERROR_HANDLER;
+diff --git a/src/parpeoptimization/optimizationProblem.cpp b/src/parpeoptimization/optimizationProblem.cpp
+index d138dcb7..8a91a847 100644
+--- a/src/parpeoptimization/optimizationProblem.cpp
++++ b/src/parpeoptimization/optimizationProblem.cpp
+@@ -21,7 +21,7 @@
+ namespace parpe {
+ 
+ 
+-int getLocalOptimum(OptimizationProblem *problem) {
++std::tuple<int, double, std::vector<double>> getLocalOptimum(OptimizationProblem *problem) {
+     // TODO how to make this nicer? minibatchOptimizer should not inherit
+     // from Optimizer since they have different interfaces, so we can not
+     // use the same factory method
+@@ -34,7 +34,7 @@ int getLocalOptimum(OptimizationProblem *problem) {
+                                  "optimization problem cannot be solved by "
+                                  "minibatch optimizer");
+         auto status = runMinibatchOptimization(minibatchProblem);
+-        return std::get < 0 > (status);
++        return (status);
+     }
+ 
+     auto optimizer = std::unique_ptr < Optimizer > (
+@@ -43,7 +43,7 @@ int getLocalOptimum(OptimizationProblem *problem) {
+         throw ParPEException("Invalid optimizer selected. Did you compile "
+                              "parPE with support for the selected optimizer?");
+     auto status = optimizer->optimize(problem);
+-    return std::get < 0 > (status);
++    return status;
+ }
+ 
+ 

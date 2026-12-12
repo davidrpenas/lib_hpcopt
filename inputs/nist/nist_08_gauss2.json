@@ -1,0 +1,79 @@
+{
+  "run": {
+    "typebench": "nist",
+    "id": 8,
+    "log_scale": 0,
+    "detail_output": 0,
+    "verbose": 1,
+    "hdf5_output": 1,
+    "json_output": 1,
+    "seed": 20260914,
+    "local_search": 1,
+    "stopping_criteria": {
+      "maxevaluation": 20000,
+      "maxtime": 60,
+      "vtr": "1e10",
+      "n_run": 1
+    }
+  },
+  "method": {
+    "@name": "saCeSS",
+    "user_options": {
+      "weight": "default",
+      "tolc": "default",
+      "prob_bound": "default",
+      "nstuck_solution": "default"
+    },
+    "global_options": {
+      "dim_ref": "default",
+      "ndiverse": "default",
+      "combination": "default",
+      "n_stuck": "default"
+    },
+    "local_options": {
+      "solver": "nl2sol.dn2gb",
+      "tol": 2,
+      "evalmax": 500,
+      "iterprint": 0,
+      "n1": 1,
+      "n2": 10,
+      "balance": 0.25,
+      "bestx": "default"
+    }
+  },
+  "parallelization": {
+    "@name": "cooperative",
+    "reception_threshold": 1,
+    "evals_threshold": 1000,
+    "mult_num_sendSol": 10,
+    "minimum_num_sendSol": 20,
+    "migration_max_time": 10
+  },
+  "problem": {
+    "dim": 8,
+    "ineq": 0,
+    "neq": 0,
+    "int_var": 0,
+    "bin_var": 0,
+    "lb": [
+      9.9018328406,
+      0.0010994945399,
+      10.188022528000001,
+      10.703095519,
+      2.3578584029000003,
+      7.2045589471,
+      15.327010194,
+      1.9525972636
+    ],
+    "ub": [
+      990.18328406,
+      0.10994945399,
+      1018.8022528,
+      1070.3095519,
+      235.78584029,
+      720.4558947099999,
+      1532.7010194,
+      195.25972636
+    ]
+  }
+}

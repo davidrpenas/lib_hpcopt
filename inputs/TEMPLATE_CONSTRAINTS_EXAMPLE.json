@@ -1,0 +1,73 @@
+{
+  "run": {
+    "typebench": "customized",
+    "id": 0,
+    "log_scale": 0,
+    "output": 1,
+    "verbose": 1,
+    "local_search": 1,
+    "stopping_criteria": {
+      "maxevaluation": "1e10",
+      "maxtime": 2,
+      "vtr": -0.388811
+    }
+  },
+  "method": {
+    "@name": "saCeSS",
+    "user_options": {
+      "weight": "default",
+      "tolc": "default",
+      "prob_bound": "default",
+      "nstuck_solution": "default"
+    },
+    "global_options": {
+      "dim_ref": "default",
+      "ndiverse": "default",
+      "combination": "default",
+      "n_stuck": "default"
+    },
+    "local_options": {
+      "solver": "dhc",
+      "tol": 2,
+      "evalmax": 5000,
+      "iterprint": 0,
+      "n1": 1,
+      "n2": 10,
+      "balance": 0.25,
+      "bestx": "default"
+    }
+  },
+  "parallelization": {
+    "@name": "cooperative",
+    "reception_threshold": 1,
+    "evals_threshold": 5000,
+    "mult_num_sendSol": 10,
+    "minimum_num_sendSol": 20,
+    "migration_max_time": 10
+  },
+  "problem": {
+    "dim": 6,
+    "ineq": 1,
+    "neq": 4,
+    "int_var": 0,
+    "bin_var": 0,
+    "lb": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ub": [
+      1,
+      1,
+      1,
+      1,
+      16,
+      16
+    ],
+    "cu": 4,
+    "cl": "-inf"
+  }
+}

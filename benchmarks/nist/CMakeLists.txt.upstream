@@ -1,0 +1,53 @@
+cmake_minimum_required(VERSION 3.15)
+project(nist_cpp CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(nist
+    src/nist.cpp
+    src/nist_models.cpp
+    src/nist_jacobian.cpp
+)
+target_include_directories(nist PUBLIC include PRIVATE src)
+
+# Forbids the compiler to fuse a*b+c into an FMA with a single rounding. That is
+# a valid IEEE transformation, but MATLAB does not apply it, and 1 ulp of
+# difference in yhat is enough for R = yhat - y -- which at the good points is a
+# subtraction that nearly cancels -- to differ by several relative orders of
+# magnitude. Without this flag the suite passes only because the default target
+# has no FMA: with -march=native it gives 7 failures. PUBLIC because any consumer
+# of the library needs the same arithmetic that was validated.
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(nist PUBLIC -ffp-contract=off)
+endif()
+
+enable_testing()
+
+function(nist_add_test name)
+    add_executable(${name} test/${name}.cpp)
+    target_link_libraries(${name} PRIVATE nist)
+    # `src` because several tests (test_data, test_jacobian_std) check the
+    # embedded data and need nist_data.hpp, which is internal to the library.
+    target_include_directories(${name} PRIVATE test src)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+nist_add_test(test_smoke)
+nist_add_test(test_data)
+nist_add_test(test_problem)
+nist_add_test(test_golden)
+nist_add_test(test_certified)
+nist_add_test(test_invalid)
+nist_add_test(test_jacobian)
+nist_add_test(test_jacobian_std)
+nist_add_test(test_stationarity)
+target_compile_definitions(test_golden PRIVATE
+    NIST_GOLDEN_PATH="${CMAKE_CURRENT_SOURCE_DIR}/test/golden/nist_golden.csv")
+set_tests_properties(test_golden PROPERTIES ENVIRONMENT "NIST_GOLDEN_IDS=all")
+target_compile_definitions(test_invalid PRIVATE
+    NIST_GOLDEN_PATH="${CMAKE_CURRENT_SOURCE_DIR}/test/golden/nist_golden.csv")
+target_compile_definitions(test_jacobian PRIVATE
+    NIST_JAC_PATH="${CMAKE_CURRENT_SOURCE_DIR}/test/golden/nist_golden_jac.csv")
+set_tests_properties(test_jacobian PROPERTIES ENVIRONMENT "NIST_JAC_IDS=all")

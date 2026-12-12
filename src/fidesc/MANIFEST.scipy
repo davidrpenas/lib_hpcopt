@@ -1,0 +1,8 @@
+# scipy v1.18.1 (e4e854eaa8f18d807cd3496028e257e36caa93cc), vendored verbatim for src/roots.c
+# https://raw.githubusercontent.com/scipy/scipy/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/optimize/Zeros/brentq.c
+# https://raw.githubusercontent.com/scipy/scipy/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/optimize/Zeros/zeros.h
+# https://raw.githubusercontent.com/scipy/scipy/e4e854eaa8f18d807cd3496028e257e36caa93cc/LICENSE.txt
+# md5  file (relative to third_party/scipy)
+ba1029cb1b54208ab89167974e30d460  brentq.c
+6277978894dae234e4bc64f3cd504f76  zeros.h
+6506a2e1578b1a1161d9bda0b896c647  LICENSE.txt
